@@ -5,7 +5,7 @@ permalink: /deconstruct-chinese/privacy/
 description: Privacy policy for the Deconstruct Chinese Android app.
 ---
 
-**Effective 27 September 2026**
+**Effective 22 December 2026**
 
 This privacy policy explains how the Android app **Deconstruct Chinese** (package `com.mettyoung.deconstructchinese`, "the app") handles your information. The app is developed by Emmett Young (Mettyoung), based in Singapore ("we", "us").
 
@@ -13,8 +13,9 @@ This privacy policy explains how the Android app **Deconstruct Chinese** (packag
 
 - There is no account or login.
 - There are no ads, and we do not use advertising or analytics SDKs.
-- Your translation history, Vocab Watchlist and word counts stay on your device.
-- Text you submit for translation is sent to a third-party AI service (Alibaba Cloud's Qwen) to produce the translation. We do not store it on our own servers.
+- Your saved words, word counts and settings are stored on your device, not on our servers.
+- Text you submit for translation is sent through our service to an AI model (Alibaba Cloud's Qwen) to produce the translation. We do not store it.
+- To prevent abuse, we check that the app is genuine and limit how much each IP address can translate in a day.
 - We do not sell your data or share it for advertising.
 
 ## What the app does
@@ -23,21 +24,32 @@ Deconstruct Chinese helps you learn Chinese. You type text to translate, and the
 
 ## Information stored on your device
 
-The following is stored **only locally on your device**:
+The app stores the following on your device:
 
-- your translation history;
-- your Vocab Watchlist; and
-- the frequency counts for watched words.
+- your Vocab Watchlist;
+- the frequency counts for watched words; and
+- your settings, such as Simplified or Traditional Chinese.
 
-This data is not uploaded to us. Because it exists only on your device, it will be lost if you uninstall the app or change phones. You can delete it at any time by clearing the app's data in Android settings or by uninstalling the app.
+This data is not uploaded to us. If backup is turned on for your device, Android may include it in the backup kept in your own Google Account; we have no access to that backup. Without a backup, it will be lost if you uninstall the app or change phones. You can delete it from your device at any time by clearing the app's data in Android settings or by uninstalling the app, and manage backups in your Google Account settings.
 
 ## Text you submit for translation
 
-When you ask the app to translate text, that text is sent over an encrypted (HTTPS) connection directly to a third-party AI model service, **Alibaba Cloud's Qwen API (Model Studio / DashScope)**, solely to generate the translation and vocabulary breakdown shown to you.
+When you ask the app to translate text, that text is sent over an encrypted (HTTPS) connection, solely to generate the translation and vocabulary breakdown shown to you. It passes through:
 
-We do not store this text on our own servers. Alibaba Cloud processes it under its own terms and privacy policy: [Alibaba Cloud International Website Privacy Policy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy).
+1. our own translation service, which runs on **Cloudflare**;
+2. **OpenRouter**, which routes the request to the AI model; and
+3. **Alibaba Cloud**, which runs the Qwen model that produces the translation.
+
+We do not store this text. Our service records only technical details of a request, such as the length of the text, whether it succeeded and how long it took. Each company processes the data under its own terms and privacy policy: [Cloudflare](https://www.cloudflare.com/privacypolicy/), [OpenRouter](https://openrouter.ai/privacy) and [Alibaba Cloud](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy).
 
 Please do not submit sensitive personal information (for example, passwords, ID numbers, financial or health details) for translation.
+
+## Preventing abuse
+
+To keep the service available and stop others from misusing it:
+
+- **IP address.** Our service uses your IP address to limit the number of requests and the amount of text translated each day. For the daily limit, we keep only a character count linked to your IP address, and delete it after the day ends. We do not use your IP address to identify you or to work out your location.
+- **App and device check.** The app uses the **Google Play Integrity API** to confirm that it is the genuine app, installed from Google Play, on a genuine Android device. Google processes information about the app, your device and your Google Play licence for the app, along with a code calculated from the request that does not contain your text. We receive only the result of the check. If it fails, our service records the reason, without your IP address or text. See the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## In-app purchases
 
